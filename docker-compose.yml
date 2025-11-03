@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  finbert:
+    build: .
+    container_name: finbert_classification
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - CUDA_VISIBLE_DEVICES=0,1
+      - HF_ENDPOINT=https://hf-mirror.com
+    volumes:
+      - ./:/workspace
+    ports:
+      - "8888:8888"
+    shm_size: '8gb'
+    stdin_open: true
+    tty: true
+    command: jupyter lab --ip=0.0.0.0 --port=8888 --no-browser --allow-root --NotebookApp.token='' --NotebookApp.password=''
+
